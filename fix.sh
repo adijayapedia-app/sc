@@ -179,13 +179,13 @@ fix_ssl() {
       err "Gagal memasang sertifikat SSL"
       return 1
     }
-    chmod 644 "$CERT" "$KEY"
+    chmod 600 "$CERT" "$KEY"
     log "Sertifikat SSL berhasil dipasang."
   fi
 
   if [ -s "$CERT" ] && [ -s "$KEY" ]; then
     cat "$CERT" "$KEY" > /etc/haproxy/hap.pem
-    chmod 644 /etc/haproxy/hap.pem
+    chmod 600 /etc/haproxy/hap.pem
     log "hap.pem (HAProxy) diperbarui."
   else
     err "File cert/key tidak tersedia, HAProxy tidak bisa berjalan."
@@ -204,7 +204,7 @@ systemctl stop nginx
 /root/.acme.sh/acme.sh --cron --home /root/.acme.sh > /root/renew_ssl.log 2>&1
 if [ -s /etc/xray/xray.crt ] && [ -s /etc/xray/xray.key ]; then
   cat /etc/xray/xray.crt /etc/xray/xray.key > /etc/haproxy/hap.pem
-  chmod 644 /etc/haproxy/hap.pem
+  chmod 600 /etc/haproxy/hap.pem
 fi
 systemctl start nginx
 systemctl start haproxy
